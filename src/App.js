@@ -342,7 +342,11 @@ function App() {
     count.current += 1;
     durationRef.current.push(duration)
     countSpanRef.current.textContent = count.current;
-    timeSpanRef.current.textContent = durationRef.current.reduce((sum, d) => sum + d, 0)
+    // 첫 번째 값(최초 렌더)은 빼고, 키 입력 렌더 시간들의 평균
+    const inputDurations = durationRef.current.slice(1);
+    timeSpanRef.current.textContent = inputDurations.length === 0
+      ? 0
+      : inputDurations.reduce((sum, d) => sum + d, 0) / inputDurations.length
 
     renderedSpanRef.current.textContent = renderedCount;
     renderedCount = 0;
@@ -353,7 +357,7 @@ function App() {
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>리렌더링 횟수: <span ref={countSpanRef}>0</span>회</p>
-        <p>리렌더링 시간: <span ref={timeSpanRef}>0</span>ms</p>
+        <p>키 입력 1회당 렌더 합계 (평균): <span ref={timeSpanRef}>0</span>ms</p>
         <p>키 입력 1회당 리렌더된 컴포넌트: <span ref={renderedSpanRef}>0</span>개</p>
 
         <NameInput value={values.name} onChange={handleChange}/>
