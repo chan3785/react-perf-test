@@ -342,7 +342,7 @@ function App() {
     count.current += 1;
     durationRef.current.push(duration)
     countSpanRef.current.textContent = count.current;
-    timeSpanRef.current.textContent = durationRef.current.join(', ')
+    timeSpanRef.current.textContent = durationRef.current.reduce((sum, d) => sum + d, 0)
 
     renderedSpanRef.current.textContent = renderedCount;
     renderedCount = 0;
