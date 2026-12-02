@@ -2,8 +2,12 @@ import logo from './logo.svg';
 import './App.css';
 import { useEffect, useRef, useState } from 'react';
 
+// 키 입력 1회 동안 렌더된 컴포넌트 수 (App의 useEffect에서 표시 후 0으로 초기화)
+let renderedCount = 0;
+
 // 측정용 인위적 비용: 컴포넌트가 렌더될 때마다 2ms
 function slow() {
+  renderedCount += 1;
   const start = performance.now();
   while (performance.now() - start < 2) {}
 }
@@ -327,6 +331,7 @@ function App() {
 
   const countSpanRef = useRef(null);
   const timeSpanRef = useRef(null);
+  const renderedSpanRef = useRef(null);
 
   start.current = performance.now();
 
@@ -338,6 +343,9 @@ function App() {
     durationRef.current.push(duration)
     countSpanRef.current.textContent = count.current;
     timeSpanRef.current.textContent = durationRef.current.join(', ')
+
+    renderedSpanRef.current.textContent = renderedCount;
+    renderedCount = 0;
   })
 
   return (
@@ -346,6 +354,7 @@ function App() {
         <img src={logo} className="App-logo" alt="logo" />
         <p>리렌더링 횟수: <span ref={countSpanRef}>0</span>회</p>
         <p>리렌더링 시간: <span ref={timeSpanRef}>0</span>ms</p>
+        <p>키 입력 1회당 리렌더된 컴포넌트: <span ref={renderedSpanRef}>0</span>개</p>
 
         <NameInput value={values.name} onChange={handleChange}/>
         <NicknameInput value={values.nickname} onChange={handleChange}/>
