@@ -1,8 +1,8 @@
 import logo from './logo.svg';
 import './App.css';
-import { useEffect, useRef, useState } from 'react';
+import { Profiler, useRef, useState } from 'react';
 
-// 키 입력 1회 동안 렌더된 컴포넌트 수 (App의 useEffect에서 표시 후 0으로 초기화)
+// 키 입력 1회 동안 렌더된 컴포넌트 수 (Profiler onRender에서 표시 후 0으로 초기화)
 let renderedCount = 0;
 
 // 측정용 인위적 비용: 컴포넌트가 렌더될 때마다 2ms
@@ -14,69 +14,95 @@ function slow() {
 
 /* ---------- Input 12 ---------- */
 
-function NameInput({ value, onChange }) {
+function NameInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="name" placeholder="이름" value={value} onChange={onChange}/>;
 }
 
-function NicknameInput({ value, onChange }) {
+function NicknameInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="nickname" placeholder="닉네임" value={value} onChange={onChange}/>;
 }
 
-function EmailInput({ value, onChange }) {
+function EmailInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="email" type="email" placeholder="이메일" value={value} onChange={onChange}/>;
 }
 
-function PhoneInput({ value, onChange }) {
+function PhoneInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="phone" type="tel" placeholder="전화번호" value={value} onChange={onChange}/>;
 }
 
-function CompanyInput({ value, onChange }) {
+function CompanyInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="company" placeholder="회사" value={value} onChange={onChange}/>;
 }
 
-function JobTitleInput({ value, onChange }) {
+function JobTitleInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="jobTitle" placeholder="직책" value={value} onChange={onChange}/>;
 }
 
-function AddressInput({ value, onChange }) {
+function AddressInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="address" placeholder="주소" value={value} onChange={onChange}/>;
 }
 
-function AddressDetailInput({ value, onChange }) {
+function AddressDetailInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="addressDetail" placeholder="상세주소" value={value} onChange={onChange}/>;
 }
 
-function ZipCodeInput({ value, onChange }) {
+function ZipCodeInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="zipCode" placeholder="우편번호" value={value} onChange={onChange}/>;
 }
 
-function WebsiteInput({ value, onChange }) {
+function WebsiteInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="website" type="url" placeholder="웹사이트" value={value} onChange={onChange}/>;
 }
 
-function GithubInput({ value, onChange }) {
+function GithubInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="github" placeholder="GitHub" value={value} onChange={onChange}/>;
 }
 
-function BirthDateInput({ value, onChange }) {
+function BirthDateInput() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <input name="birthDate" type="date" value={value} onChange={onChange}/>;
 }
 
 /* ---------- Textarea 4 ---------- */
 
-function BioTextarea({ value, onChange }) {
+function BioTextarea() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <div>
@@ -86,24 +112,32 @@ function BioTextarea({ value, onChange }) {
   );
 }
 
-function CareerSummaryTextarea({ value, onChange }) {
+function CareerSummaryTextarea() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <textarea name="careerSummary" placeholder="경력 요약" value={value} onChange={onChange}/>;
 }
 
-function MotivationTextarea({ value, onChange }) {
+function MotivationTextarea() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <textarea name="motivation" placeholder="지원 동기" value={value} onChange={onChange}/>;
 }
 
-function OtherRequestTextarea({ value, onChange }) {
+function OtherRequestTextarea() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return <textarea name="otherRequest" placeholder="기타 요청" value={value} onChange={onChange}/>;
 }
 
 /* ---------- Radio 6 (그룹 1개 = 컴포넌트 1개) ---------- */
 
-function PlanRadio({ value, onChange }) {
+function PlanRadio() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <div>
@@ -116,7 +150,9 @@ function PlanRadio({ value, onChange }) {
   );
 }
 
-function ContactMethodRadio({ value, onChange }) {
+function ContactMethodRadio() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <div>
@@ -128,7 +164,9 @@ function ContactMethodRadio({ value, onChange }) {
   );
 }
 
-function CareerRangeRadio({ value, onChange }) {
+function CareerRangeRadio() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <div>
@@ -141,7 +179,9 @@ function CareerRangeRadio({ value, onChange }) {
   );
 }
 
-function WorkTypeRadio({ value, onChange }) {
+function WorkTypeRadio() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <div>
@@ -153,7 +193,9 @@ function WorkTypeRadio({ value, onChange }) {
   );
 }
 
-function BillingCycleRadio({ value, onChange }) {
+function BillingCycleRadio() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <div>
@@ -165,7 +207,9 @@ function BillingCycleRadio({ value, onChange }) {
   );
 }
 
-function NotificationFrequencyRadio({ value, onChange }) {
+function NotificationFrequencyRadio() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <div>
@@ -180,69 +224,95 @@ function NotificationFrequencyRadio({ value, onChange }) {
 
 /* ---------- Checkbox 12 (체크박스 1개 = 컴포넌트 1개) ---------- */
 
-function ReactCheckbox({ value, onChange }) {
+function ReactCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techReact" checked={value} onChange={onChange}/>React</label>;
 }
 
-function TypeScriptCheckbox({ value, onChange }) {
+function TypeScriptCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techTypeScript" checked={value} onChange={onChange}/>TypeScript</label>;
 }
 
-function NextjsCheckbox({ value, onChange }) {
+function NextjsCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techNextjs" checked={value} onChange={onChange}/>Next.js</label>;
 }
 
-function NodejsCheckbox({ value, onChange }) {
+function NodejsCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techNodejs" checked={value} onChange={onChange}/>Node.js</label>;
 }
 
-function GraphqlCheckbox({ value, onChange }) {
+function GraphqlCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techGraphql" checked={value} onChange={onChange}/>GraphQL</label>;
 }
 
-function DockerCheckbox({ value, onChange }) {
+function DockerCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techDocker" checked={value} onChange={onChange}/>Docker</label>;
 }
 
-function AwsCheckbox({ value, onChange }) {
+function AwsCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techAws" checked={value} onChange={onChange}/>AWS</label>;
 }
 
-function TestingCheckbox({ value, onChange }) {
+function TestingCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="techTesting" checked={value} onChange={onChange}/>테스트 자동화</label>;
 }
 
-function TermsAgreeCheckbox({ value, onChange }) {
+function TermsAgreeCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="agreeTerms" checked={value} onChange={onChange}/>[필수] 서비스 이용약관 동의</label>;
 }
 
-function PrivacyAgreeCheckbox({ value, onChange }) {
+function PrivacyAgreeCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="agreePrivacy" checked={value} onChange={onChange}/>[필수] 개인정보 수집·이용 동의</label>;
 }
 
-function AgeAgreeCheckbox({ value, onChange }) {
+function AgeAgreeCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="agreeAge" checked={value} onChange={onChange}/>[필수] 만 14세 이상 확인</label>;
 }
 
-function MarketingAgreeCheckbox({ value, onChange }) {
+function MarketingAgreeCheckbox() {
+  const [value, setValue] = useState(false);
+  const onChange = (e) => setValue(e.target.checked);
   slow();
   return <label><input type="checkbox" name="agreeMarketing" checked={value} onChange={onChange}/>[선택] 마케팅 정보 수신 동의</label>;
 }
 
 /* ---------- Select 6 ---------- */
 
-function RegionSelect({ value, onChange }) {
+function RegionSelect() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <select name="region" value={value} onChange={onChange}>
@@ -253,7 +323,9 @@ function RegionSelect({ value, onChange }) {
   );
 }
 
-function JobGroupSelect({ value, onChange }) {
+function JobGroupSelect() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <select name="jobGroup" value={value} onChange={onChange}>
@@ -264,7 +336,9 @@ function JobGroupSelect({ value, onChange }) {
   );
 }
 
-function YearsSelect({ value, onChange }) {
+function YearsSelect() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <select name="years" value={value} onChange={onChange}>
@@ -275,7 +349,9 @@ function YearsSelect({ value, onChange }) {
   );
 }
 
-function EducationSelect({ value, onChange }) {
+function EducationSelect() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <select name="education" value={value} onChange={onChange}>
@@ -285,7 +361,9 @@ function EducationSelect({ value, onChange }) {
   );
 }
 
-function SalaryRangeSelect({ value, onChange }) {
+function SalaryRangeSelect() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <select name="salaryRange" value={value} onChange={onChange}>
@@ -295,7 +373,9 @@ function SalaryRangeSelect({ value, onChange }) {
   );
 }
 
-function LanguageSelect({ value, onChange }) {
+function LanguageSelect() {
+  const [value, setValue] = useState('');
+  const onChange = (e) => setValue(e.target.value);
   slow();
   return (
     <select name="language" value={value} onChange={onChange}>
@@ -308,24 +388,6 @@ function LanguageSelect({ value, onChange }) {
 /* ---------- App ---------- */
 
 function App() {
-  // Before: 40개 값을 App 한 곳에서 관리 → 한 Form 입력 시 40개 컴포넌트 전부 리렌더
-  const [values, setValues] = useState({
-    name: '', nickname: '', email: '', phone: '', company: '', jobTitle: '',
-    address: '', addressDetail: '', zipCode: '', website: '', github: '', birthDate: '',
-    bio: '', careerSummary: '', motivation: '', otherRequest: '',
-    plan: '', contactMethod: '', careerRange: '', workType: '', billingCycle: '', notificationFrequency: '',
-    techReact: false, techTypeScript: false, techNextjs: false, techNodejs: false,
-    techGraphql: false, techDocker: false, techAws: false, techTesting: false,
-    agreeTerms: false, agreePrivacy: false, agreeAge: false, agreeMarketing: false,
-    region: '', jobGroup: '', years: '', education: '', salaryRange: '', language: '',
-  });
-
-  const handleChange = (e) => {
-    const { name, type, value, checked } = e.target;
-    setValues({ ...values, [name]: type === 'checkbox' ? checked : value });
-  };
-
-  const start = useRef(0);
   const count = useRef(0);
   const durationRef = useRef([]);
 
@@ -333,24 +395,24 @@ function App() {
   const timeSpanRef = useRef(null);
   const renderedSpanRef = useRef(null);
 
-  start.current = performance.now();
-
-  useEffect(()=>{
-    const end = performance.now();
-    const duration = (end - start.current)
+  // 40개 Form 중 어느 것이 렌더돼도 호출된다 (App은 리렌더되지 않으므로 useEffect 대신 Profiler 사용)
+  const handleRender = (id, phase, actualDuration) => {
+    if (phase === 'mount') {
+      renderedCount = 0;
+      return;
+    }
+    const duration = actualDuration;
 
     count.current += 1;
     durationRef.current.push(duration)
     countSpanRef.current.textContent = count.current;
-    // 첫 번째 값(최초 렌더)은 빼고, 키 입력 렌더 시간들의 평균
-    const inputDurations = durationRef.current.slice(1);
-    timeSpanRef.current.textContent = inputDurations.length === 0
-      ? 0
-      : inputDurations.reduce((sum, d) => sum + d, 0) / inputDurations.length
+    // 키 입력 렌더 시간들의 평균 (최초 렌더는 위에서 제외)
+    timeSpanRef.current.textContent =
+      durationRef.current.reduce((sum, d) => sum + d, 0) / durationRef.current.length
 
     renderedSpanRef.current.textContent = renderedCount;
     renderedCount = 0;
-  })
+  };
 
   return (
     <div className="App">
@@ -360,50 +422,52 @@ function App() {
         <p>키 입력 1회당 렌더 합계 (평균): <span ref={timeSpanRef}>0</span>ms</p>
         <p>키 입력 1회당 리렌더된 컴포넌트: <span ref={renderedSpanRef}>0</span>개</p>
 
-        <NameInput value={values.name} onChange={handleChange}/>
-        <NicknameInput value={values.nickname} onChange={handleChange}/>
-        <EmailInput value={values.email} onChange={handleChange}/>
-        <PhoneInput value={values.phone} onChange={handleChange}/>
-        <CompanyInput value={values.company} onChange={handleChange}/>
-        <JobTitleInput value={values.jobTitle} onChange={handleChange}/>
-        <AddressInput value={values.address} onChange={handleChange}/>
-        <AddressDetailInput value={values.addressDetail} onChange={handleChange}/>
-        <ZipCodeInput value={values.zipCode} onChange={handleChange}/>
-        <WebsiteInput value={values.website} onChange={handleChange}/>
-        <GithubInput value={values.github} onChange={handleChange}/>
-        <BirthDateInput value={values.birthDate} onChange={handleChange}/>
+        <Profiler id="forms" onRender={handleRender}>
+          <NameInput/>
+          <NicknameInput/>
+          <EmailInput/>
+          <PhoneInput/>
+          <CompanyInput/>
+          <JobTitleInput/>
+          <AddressInput/>
+          <AddressDetailInput/>
+          <ZipCodeInput/>
+          <WebsiteInput/>
+          <GithubInput/>
+          <BirthDateInput/>
 
-        <BioTextarea value={values.bio} onChange={handleChange}/>
-        <CareerSummaryTextarea value={values.careerSummary} onChange={handleChange}/>
-        <MotivationTextarea value={values.motivation} onChange={handleChange}/>
-        <OtherRequestTextarea value={values.otherRequest} onChange={handleChange}/>
+          <BioTextarea/>
+          <CareerSummaryTextarea/>
+          <MotivationTextarea/>
+          <OtherRequestTextarea/>
 
-        <PlanRadio value={values.plan} onChange={handleChange}/>
-        <ContactMethodRadio value={values.contactMethod} onChange={handleChange}/>
-        <CareerRangeRadio value={values.careerRange} onChange={handleChange}/>
-        <WorkTypeRadio value={values.workType} onChange={handleChange}/>
-        <BillingCycleRadio value={values.billingCycle} onChange={handleChange}/>
-        <NotificationFrequencyRadio value={values.notificationFrequency} onChange={handleChange}/>
+          <PlanRadio/>
+          <ContactMethodRadio/>
+          <CareerRangeRadio/>
+          <WorkTypeRadio/>
+          <BillingCycleRadio/>
+          <NotificationFrequencyRadio/>
 
-        <ReactCheckbox value={values.techReact} onChange={handleChange}/>
-        <TypeScriptCheckbox value={values.techTypeScript} onChange={handleChange}/>
-        <NextjsCheckbox value={values.techNextjs} onChange={handleChange}/>
-        <NodejsCheckbox value={values.techNodejs} onChange={handleChange}/>
-        <GraphqlCheckbox value={values.techGraphql} onChange={handleChange}/>
-        <DockerCheckbox value={values.techDocker} onChange={handleChange}/>
-        <AwsCheckbox value={values.techAws} onChange={handleChange}/>
-        <TestingCheckbox value={values.techTesting} onChange={handleChange}/>
-        <TermsAgreeCheckbox value={values.agreeTerms} onChange={handleChange}/>
-        <PrivacyAgreeCheckbox value={values.agreePrivacy} onChange={handleChange}/>
-        <AgeAgreeCheckbox value={values.agreeAge} onChange={handleChange}/>
-        <MarketingAgreeCheckbox value={values.agreeMarketing} onChange={handleChange}/>
+          <ReactCheckbox/>
+          <TypeScriptCheckbox/>
+          <NextjsCheckbox/>
+          <NodejsCheckbox/>
+          <GraphqlCheckbox/>
+          <DockerCheckbox/>
+          <AwsCheckbox/>
+          <TestingCheckbox/>
+          <TermsAgreeCheckbox/>
+          <PrivacyAgreeCheckbox/>
+          <AgeAgreeCheckbox/>
+          <MarketingAgreeCheckbox/>
 
-        <RegionSelect value={values.region} onChange={handleChange}/>
-        <JobGroupSelect value={values.jobGroup} onChange={handleChange}/>
-        <YearsSelect value={values.years} onChange={handleChange}/>
-        <EducationSelect value={values.education} onChange={handleChange}/>
-        <SalaryRangeSelect value={values.salaryRange} onChange={handleChange}/>
-        <LanguageSelect value={values.language} onChange={handleChange}/>
+          <RegionSelect/>
+          <JobGroupSelect/>
+          <YearsSelect/>
+          <EducationSelect/>
+          <SalaryRangeSelect/>
+          <LanguageSelect/>
+        </Profiler>
       </header>
     </div>
   );
